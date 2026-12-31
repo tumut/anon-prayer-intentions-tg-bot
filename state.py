@@ -1,6 +1,5 @@
 import hashlib
 import time
-from typing import Optional
 import uuid
 
 import redis
@@ -29,13 +28,13 @@ class BotState:
 
     # --- Outbox chat ----
 
-    def get_outbox_chat_id(self) -> Optional[int]:
+    def get_outbox_chat_id(self) -> int | None:
         value = self._r.get(self.OUTBOX_KEY)
         if value is None:
             return None
         return int(value)
 
-    def set_outbox_chat_id(self, chat_id: Optional[int]) -> None:
+    def set_outbox_chat_id(self, chat_id: int | None) -> None:
         if chat_id is None:
             self._r.delete(self.OUTBOX_KEY)
         else:
@@ -48,12 +47,12 @@ class BotState:
         key = self.USER_TO_BAN_KEY.format(user_token)
         return self._r.exists(key) == 1
 
-    def get_ban_token_by_user(self, user_id: int) -> Optional[str]:
+    def get_ban_token_by_user(self, user_id: int) -> str | None:
         user_token = self._hash_user_id(user_id)
         key = self.USER_TO_BAN_KEY.format(user_token)
         return self._r.get(key)
 
-    def get_ban_info_by_ban_token(self, ban_token: str) -> Optional[dict]:
+    def get_ban_info_by_ban_token(self, ban_token: str) -> dict | None:
         ban_key = self.BAN_TO_USER_KEY.format(ban_token)
         return self._r.hgetall(ban_key)
 

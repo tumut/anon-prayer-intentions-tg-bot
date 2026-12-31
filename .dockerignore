@@ -1,5 +1,15 @@
 __pycache__/
 .venv/
 .env
+.env.*
 .git/
+.github/
 .gitignore
+.pytest_cache/
+.ruff_cache/
+logs/
+tests/
+requirements-dev.txt
+pyproject.toml
+AGENTS.md
+*.md

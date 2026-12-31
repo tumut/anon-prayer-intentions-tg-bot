@@ -1,7 +1,8 @@
 import logging
 import os
+from collections.abc import Callable
 from datetime import datetime, timezone
-from typing import Callable, TypeVar
+from typing import TypeVar
 
 import redis
 from dotenv import load_dotenv
@@ -263,7 +264,7 @@ async def handle_confirmation_buttons(
 
     if data == "cancel_send":
         await query.edit_message_text(
-            f"❌ Essa intenção foi cancelada.",
+            "❌ Essa intenção foi cancelada.",
             reply_markup=NEW_INTENTION_KEYBOARD,
             parse_mode="HTML",
         )
