@@ -1,3 +1,4 @@
+import logging
 import os
 from datetime import datetime, timezone
 from typing import Callable, TypeVar
@@ -30,6 +31,9 @@ from state import BotState
 
 load_dotenv()
 
+# Telegram API URLs embed the bot token; never let HTTP client logs print them.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 T = TypeVar("T")
 
